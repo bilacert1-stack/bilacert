@@ -107,6 +107,12 @@ export default function RootLayout({
         <Analytics />
       </body>
       <GoogleAnalytics gaId="G-6Y6G6PC48C" />
+      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M8F6VWKQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
     </html>
   );
 }
