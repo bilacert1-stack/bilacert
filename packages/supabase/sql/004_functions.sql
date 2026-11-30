@@ -15,10 +15,14 @@ create or replace function public.increment_views(post_slug text)
 returns void
 language plpgsql
 security definer
-as $$
+set search_path = ''
+as $
 begin
   update public.blog_posts
-  set views_count = coalesce(views_count, 0) + 1
+  set "viewsCount" = coalesce("viewsCount", 0) + 1
   where slug = post_slug;
 end;
-$$;
+$;
+
+revoke all on function public.increment_views(text) from public;
+grant execute on function public.increment_views(text) to anon, authenticated;

@@ -30,7 +30,7 @@ This is a **schema clone**, not a production data dump. No user records, submiss
 
 The SQL intentionally preserves the live RLS state. In particular, `form_submissions` and `services` currently have RLS disabled. Before exposing either table through the browser/client API, define and test appropriate policies.
 
-The live project also contains a `public.increment_views(text)` function whose current production body references `views_count`, while the table column is `viewsCount`. That mismatch is preserved in `004_functions.sql` as part of the clone; it should be fixed separately as an application/database bug rather than silently changing the production snapshot.
+The `public.increment_views(text)` function updates the actual `blog_posts."viewsCount"` column. It uses a fixed search path and grants execution only to the public app roles that use the view counter. The local SQL and generated types are kept aligned with `bilacert_vision2`.
 
 ## Recreating locally
 
@@ -40,10 +40,10 @@ For future changes, prefer normal Supabase migrations under `supabase/migrations
 
 ## Generating database types
 
-Database types live in `packages/supabase/src/supabaseType.ts` and are generated from the **hosted** project (ref `zpgxnohxizcmuwbosapx`) via `pnpm gen:types` at the repository root, which runs `scripts/gen-types.mjs`. Set `SUPABASE_PROJECT_ID` to the hosted project reference (validated as 20 characters) and authenticate the CLI once with `pnpm exec supabase login` (or `SUPABASE_ACCESS_TOKEN`):
+Database types live in `packages/supabase/src/supabaseType.ts` and are generated from the **hosted** `bilacert_vision2` project (ref `sjpkpwyeicjjcygfkdvb`) via `pnpm gen:types` at the repository root, which runs `scripts/gen-types.mjs`. Set `SUPABASE_PROJECT_ID` to that hosted project reference (validated as 20 characters) and authenticate the CLI once with `pnpm exec supabase login` (or `SUPABASE_ACCESS_TOKEN`):
 
 ```powershell
-$env:SUPABASE_PROJECT_ID = "zpgxnohxizcmuwbosapx"
+$env:SUPABASE_PROJECT_ID = "sjpkpwyeicjjcygfkdvb"
 pnpm gen:types
 ```
 
