@@ -1,7 +1,29 @@
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { viewportThemeColor } from "@/lib/theme";
 import LicensingApplicationForm from "../_components/LicensingApplicationForm";
 
+export const metadata: Metadata = {
+  title: "NRCS LOA Application",
+  description:
+    "Submit your NRCS Letter of Authority (LOA) application with Bilacert for regulated products sold in South Africa.",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: "https://bilacert.co.za/forms/nrcs-loa-applications",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: viewportThemeColor,
+};
 export default function NrcsLoaApplicationsPage() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
@@ -15,7 +37,7 @@ export default function NrcsLoaApplicationsPage() {
             height={100}
           />
         </Link>
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+        <h2 className="mt-6 text-center text-3xl font-bold text-gray-900">
           NRCS LOA Application
         </h2>
         <p className="mt-2 text-center text-sm text-gray-600">

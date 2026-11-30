@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { viewportThemeColor } from "@/lib/theme";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Footer from "@/components/Footer";
@@ -84,6 +85,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: viewportThemeColor,
+};
 export default function RootLayout({
   children,
 }: Readonly<{

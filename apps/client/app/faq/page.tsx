@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { viewportThemeColor } from "@/lib/theme";
 import FAQContent from "./FAQContent";
 
 export const metadata: Metadata = {
@@ -26,6 +27,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: viewportThemeColor,
+};
 export default function FAQPage() {
   return <FAQContent />;
 }

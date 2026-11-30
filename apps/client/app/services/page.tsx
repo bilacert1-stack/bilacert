@@ -1,9 +1,10 @@
 import { CheckCircle, Clock, Users } from "lucide-react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import HeroSection from "@/components/HeroSection";
 import ServiceCard from "@/components/cards/ServiceCard";
+import HeroSection from "@/components/HeroSection";
 import { Button } from "@/components/ui/button";
+import { viewportThemeColor } from "@/lib/theme";
 import { getCachedServices } from "../_lib/cached-public-data";
 
 export const metadata: Metadata = {
@@ -31,6 +32,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: viewportThemeColor,
+};
 export default async function ServicesPage() {
   const services = await getCachedServices();
 
@@ -84,7 +92,11 @@ export default async function ServicesPage() {
         description="Licensing, certification, and regulatory approval support for businesses that need clear guidance and reliable compliance outcomes."
         actions={[
           { label: "Get Free Consultation", href: "/contact" },
-          { label: "Explore Services", href: "#services-grid", variant: "secondary" },
+          {
+            label: "Explore Services",
+            href: "#services-grid",
+            variant: "secondary",
+          },
         ]}
         highlights={heroHighlights}
       />

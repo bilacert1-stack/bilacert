@@ -29,7 +29,7 @@ export type FormType = z.infer<typeof formTypeSchema>;
 
 export const submissionSchema = z.object({
   fullName: z.string().min(1, "Full name is required"),
-  email: z.string().email(),
+  email: z.email(),
   phone: z.string().optional(),
   company: z.string().optional(),
   industry: z.string().optional(),
@@ -54,11 +54,11 @@ export const submissionSchema = z.object({
   contactOwner: z.string().optional(),
 });
 
-export type SubmissionFormValues = z.infer<typeof submissionSchema>;
+export type FormSubmissionType = z.infer<typeof submissionSchema>;
 
 export const formSubmissionPayloadSchema = z.object({
   fullName: z.string().min(1),
-  email: z.string().email(),
+  email: z.email(),
   phone: z.string().optional(),
   companyName: z.string().optional(),
   serviceType: z.string().optional(),
@@ -70,4 +70,25 @@ export const formSubmissionPayloadSchema = z.object({
   serviceName: z.string().optional(),
 });
 
-export type FormSubmissionPayload = z.infer<typeof formSubmissionPayloadSchema>;
+export type FormSubmissionInputType = z.infer<
+  typeof formSubmissionPayloadSchema
+>;
+
+export interface SubmissionType {
+  id: string;
+  formType: FormType;
+  status: SubmissionStatus;
+  serviceId?: string;
+  serviceName?: string;
+  fullName: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  industry?: string;
+  details?: unknown;
+  internalNotes?: string;
+  assignedTo?: string;
+  createdAt: string;
+  updatedAt: string;
+  completedAt?: string;
+}

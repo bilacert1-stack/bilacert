@@ -4,9 +4,12 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-body: Inter, sans-serif;
-  --font-headline: Inter, sans-serif;
-  --font-code: monospace;
+  /* One sans family with a variable weight axis, as the type ladder requires.
+     The system stack is fast and consistent and costs no webfont request.
+     Held identical to Malalang, Letsheng-Holdings and sally-m so the four
+     admins render the same text. */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -27,6 +30,18 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+
+  /*
+   * Domain states the app was painting with raw palette colours because no token
+   * existed for them: warnings, informational notices, and the image scrim.
+   * Declaring them is what makes the component sweep mechanical - a status
+   * becomes a token swap instead of a code hunt on every rebrand.
+   */
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+  --color-overlay: hsl(var(--overlay));
   --color-chart-1: hsl(var(--chart-1));
   --color-chart-2: hsl(var(--chart-2));
   --color-chart-3: hsl(var(--chart-3));
@@ -88,6 +103,12 @@
     --border: 210 20% 88%;
     --input: 210 20% 88%;
     --ring: 30 87% 62%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 26 90% 20%;
+    --info: 221 83% 53%;
+    --info-foreground: 222 80% 25%;
+    --overlay: 210 20% 15%;
     --chart-1: 211 77% 17%;
     --chart-2: 30 87% 62%;
     --chart-3: 210 25% 70%;
@@ -102,6 +123,14 @@
     --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 211 77% 25%;
     --sidebar-ring: 30 87% 62%;
+
+    /*
+     * Admin chrome heights. One value each, read by the header bar, the sticky
+     * sub-nav offset, the sidebar Sheet, and the command overlay - so they can
+     * never disagree. See frontend-blueprint 02-admin-ui-grammar/05-admin-header-standard.md.
+     */
+    --header-height: 3.5rem; /* 56px */
+    --subnav-height: 2.5rem; /* 40px */
   }
 
   .dark {
@@ -124,6 +153,12 @@
     --border: 211 77% 20%;
     --input: 211 77% 20%;
     --ring: 30 87% 62%;
+
+    --warning: 38 92% 56%;
+    --warning-foreground: 38 96% 88%;
+    --info: 217 91% 62%;
+    --info-foreground: 213 96% 84%;
+    --overlay: 0 0% 0%;
     --chart-1: 210 29% 96%;
     --chart-2: 30 87% 62%;
     --chart-3: 211 77% 30%;
@@ -141,7 +176,6 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: Arial, Helvetica, sans-serif;
   }
 
   /* Custom Scrollbar */
@@ -160,23 +194,13 @@
 }
 
 @layer components {
-  .prose.overflow-wrap-anywhere,
-  .prose.break-words {
-    overflow-wrap: normal !important;
-    text-wrap: pretty;
-    word-break: normal !important;
-  }
-
-  .prose.overflow-wrap-anywhere p,
-  .prose.break-words p,
-  .prose.overflow-wrap-anywhere li,
-  .prose.break-words li {
-    overflow-wrap: normal !important;
-    text-wrap: pretty;
-    white-space: normal;
-    word-break: normal !important;
-  }
-
+  /*
+   * The former .prose.overflow-wrap-anywhere / .prose.break-words reverts
+   * (overflow-wrap/word-break normal !important) were removed 2026-10-24:
+   * no element in apps/admin composes either modifier (grep evidence), so
+   * they selected nothing; the wrap recipe survives scoped as
+   * .bilacert-article styles in app/blogs/BlogEditor.tsx.
+   */
   .prose.overflow-wrap-anywhere h1,
   .prose.break-words h1,
   .prose.overflow-wrap-anywhere h2,
@@ -193,5 +217,24 @@
     overflow-x: auto;
     overflow-wrap: break-word;
     white-space: pre-wrap;
+  }
+}
+
+/*
+ * Reduced motion (blueprint check 17).
+ *
+ * Zero reduced-motion handling against 56 animate-*, 17 transition-all and
+ * the hover transform/shadow stacks on the collection cards (hover:-translate-y-2
+ * plus group-hover:shadow-xl on most of them). None of that motion carries
+ * information, so it collapses rather than being dropped.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
   }
 }

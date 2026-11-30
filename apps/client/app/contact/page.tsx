@@ -1,7 +1,8 @@
 import { Clock, Mail, Phone } from "lucide-react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import HeroSection from "@/components/HeroSection";
 import { businessInfo } from "@/lib/business";
+import { viewportThemeColor } from "@/lib/theme";
 import ContactMessageForm from "./ContactMessageForm";
 
 export const metadata: Metadata = {
@@ -26,6 +27,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: viewportThemeColor,
+};
 export default function ContactPage() {
   const heroHighlights = [
     {
@@ -112,8 +120,8 @@ export default function ContactPage() {
             Need Immediate Assistance?
           </h2>
           <p className="text-xl text-gray-600 mb-8">
-            For urgent compliance matters, call us directly at {businessInfo.phone} or
-            reach out via WhatsApp for instant support.
+            For urgent compliance matters, call us directly at{" "}
+            {businessInfo.phone} or reach out via WhatsApp for instant support.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
@@ -126,7 +134,7 @@ export default function ContactPage() {
               href={businessInfo.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-green-500 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-green-600 transition-colors duration-200"
+              className="bg-whatsapp text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-whatsapp-dark transition-colors duration-200"
             >
               WhatsApp Us
             </a>

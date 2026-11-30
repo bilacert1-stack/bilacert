@@ -1,10 +1,15 @@
 import type {
-  PricingPlan,
-  ProcessStep,
-  SuccessStory as TSuccessStory,
-} from "@bilacert/shared/types";
-import { CheckCircle2, ClipboardList, FileCheck2, ListChecks } from "lucide-react";
-import type { Metadata } from "next";
+  PricingPlanType,
+  ProcessStepType,
+  SuccessStoryType as TSuccessStory,
+} from "@bilacert/contracts/service";
+import {
+  CheckCircle2,
+  ClipboardList,
+  FileCheck2,
+  ListChecks,
+} from "lucide-react";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { CTASection } from "@/components/service/CTASection";
@@ -14,6 +19,7 @@ import { ServiceHero } from "@/components/service/ServiceHero";
 import { SuccessStory } from "@/components/service/SuccessStory";
 import { WhatIsSection } from "@/components/service/WhatIsSection";
 import { WhyChooseUs } from "@/components/service/WhyChooseUs";
+import { viewportThemeColor } from "@/lib/theme";
 import {
   getCachedServiceBySlug,
   getCachedServiceSlugs,
@@ -49,7 +55,10 @@ function DetailListCard({
       </p>
       <ul className="space-y-3">
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-3 text-sm text-gray-700">
+          <li
+            key={item}
+            className="flex items-start gap-3 text-sm text-gray-700"
+          >
             <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent" />
             <span>{item}</span>
           </li>
@@ -150,6 +159,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: viewportThemeColor,
+};
 export default async function ServiceDetailPage({ params }: Props) {
   const { serviceId } = await params;
   const service = await getCachedServiceBySlug(serviceId);
@@ -196,7 +212,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <ProcessSteps
           title="Our Process"
           subtitle="A streamlined approach to get you certified."
-          steps={(service.processSteps as unknown as ProcessStep[]).map(
+          steps={(service.processSteps as unknown as ProcessStepType[]).map(
             (step) => ({ ...step, step: step.step.toString() }),
           )}
         />
@@ -206,7 +222,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <PricingPlans
           title="Pricing Plans"
           subtitle="Choose the best plan for your needs."
-          plans={(service.pricingPlans as unknown as PricingPlan[]).map(
+          plans={(service.pricingPlans as unknown as PricingPlanType[]).map(
             (plan) => ({
               ...plan,
               title: plan.title || plan.name || "Pricing Plan",

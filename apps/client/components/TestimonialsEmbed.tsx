@@ -1,9 +1,9 @@
 "use client";
 
-import type { Testimonial } from "@bilacert/shared/types";
+import type { TestimonialRowType } from "@bilacert/contracts/testimonial";
 import { useEffect } from "react";
 
-type TestimonialEmbed = Pick<Testimonial, "id" | "postUrl">;
+type TestimonialEmbed = Pick<TestimonialRowType, "id" | "postUrl">;
 
 declare global {
   interface Window {

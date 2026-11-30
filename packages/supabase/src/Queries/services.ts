@@ -1,5 +1,13 @@
-import type { Service } from "@bilacert/contracts/service";
-import { createSupabasePublicClient } from "../server";
+import type { ServiceRowType } from "@bilacert/contracts/service";
+import {
+  pricingPlanSchema,
+  processStepSchema,
+  successStorySchema,
+} from "@bilacert/contracts/service";
+import {
+  createSupabaseAdminClient,
+  createSupabasePublicClient,
+} from "../server";
 import type { Database } from "../supabaseType";
 
 type ServiceRow = Database["public"]["Tables"]["services"]["Row"];
@@ -19,7 +27,7 @@ function toStringArray(value: unknown): string[] {
   return [];
 }
 
-export function normalizeService(row: ServiceRow): Service {
+export function normalizeService(row: ServiceRow): ServiceRowType {
   return {
     id: row.id,
     title: row.title,
@@ -43,15 +51,20 @@ export function normalizeService(row: ServiceRow): Service {
     seoTitle: row.seoTitle ?? undefined,
     seoDescription: row.seoDescription ?? undefined,
     seoKeywords: row.seoKeywords ?? undefined,
-    pricingPlans: (row.pricingPlans as any) ?? [],
-    processSteps: (row.processSteps as any) ?? [],
-    successStory: (row.successStory as any) ?? undefined,
+    pricingPlans: pricingPlanSchema.array().catch([]).parse(row.pricingPlans),
+    processSteps: processStepSchema.array().catch([]).parse(row.processSteps),
+    successStory:
+      successStorySchema
+        .nullable()
+        .optional()
+        .catch(undefined)
+        .parse(row.successStory) ?? undefined,
     createdAt: row.createdAt ?? new Date().toISOString(),
     updatedAt: row.updatedAt ?? row.createdAt ?? new Date().toISOString(),
   };
 }
 
-export async function getPublishedServices(): Promise<Service[]> {
+export async function getPublishedServices(): Promise<ServiceRowType[]> {
   const supabase = createSupabasePublicClient();
   const { data, error } = await supabase
     .from("services")
@@ -67,7 +80,7 @@ export async function getPublishedServices(): Promise<Service[]> {
   return (data || []).map(normalizeService);
 }
 
-export async function getFeaturedServices(): Promise<Service[]> {
+export async function getFeaturedServices(): Promise<ServiceRowType[]> {
   const supabase = createSupabasePublicClient();
   const { data, error } = await supabase
     .from("services")
@@ -85,7 +98,9 @@ export async function getFeaturedServices(): Promise<Service[]> {
   return (data || []).map(normalizeService);
 }
 
-export async function getServiceBySlug(slug: string): Promise<Service | null> {
+export async function getServiceBySlug(
+  slug: string,
+): Promise<ServiceRowType | null> {
   const supabase = createSupabasePublicClient();
   const { data, error } = await supabase
     .from("services")
@@ -115,4 +130,17 @@ export async function getAllPublishedServiceSlugs(): Promise<
   }
 
   return data || [];
+}
+
+export async function getServiceSlugById(id: string): Promise<string | null> {
+  const supabase = createSupabaseAdminClient();
+  const { data, error } = await supabase
+    .from("services")
+    .select("slug")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+
+  return data?.slug ?? null;
 }

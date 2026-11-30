@@ -1,9 +1,12 @@
-import type { Contact, Submission } from "@bilacert/shared/types";
+import type { ContactType } from "@bilacert/contracts/contact";
+import type { SubmissionType } from "@bilacert/contracts/formSubmission";
 
 const emailReturnPathPattern =
-  /^\/admin\/(?:contacts|form_submissions)\/[A-Za-z0-9_-]+$/;
+  /^\/(?:contacts|formSubmissions)\/[A-Za-z0-9_-]+$/;
 
-export function getContactEmailComposeHref(contact: Contact): string | null {
+export function getContactEmailComposeHref(
+  contact: ContactType,
+): string | null {
   const emailAddress = contact.email.trim();
   if (!emailAddress) return null;
 
@@ -23,13 +26,13 @@ export function getContactEmailComposeHref(contact: Contact): string | null {
     to: emailAddress,
     subject: service ? `Bilacert enquiry: ${service}` : "Your Bilacert enquiry",
     content,
-    returnTo: `/admin/contacts/${contact.id}`,
+    returnTo: `/contacts/${contact.id}`,
   });
 
-  return `/admin/emails/compose?${query.toString()}`;
+  return `/emails/compose?${query.toString()}`;
 }
 
-function getSubmissionTopic(submission: Submission) {
+function getSubmissionTopic(submission: SubmissionType) {
   const topic =
     submission.serviceName?.trim() ||
     submission.formType.replace(/[-_]+/g, " ").trim() ||
@@ -41,7 +44,7 @@ function getSubmissionTopic(submission: Submission) {
 }
 
 export function getSubmissionEmailComposeHref(
-  submission: Submission,
+  submission: SubmissionType,
 ): string | null {
   const emailAddress = submission.email.trim();
   if (!emailAddress) return null;
@@ -61,10 +64,10 @@ export function getSubmissionEmailComposeHref(
     to: emailAddress,
     subject: `Bilacert submission: ${topic}`,
     content,
-    returnTo: `/admin/form_submissions/${submission.id}`,
+    returnTo: `/formSubmissions/${submission.id}`,
   });
 
-  return `/admin/emails/compose?${query.toString()}`;
+  return `/emails/compose?${query.toString()}`;
 }
 
 export function getSafeEmailReturnPath(value: unknown): string | null {

@@ -7,20 +7,25 @@
     "./contact": "./src/contact.ts",
     "./email": "./src/email.ts",
     "./formSubmission": "./src/formSubmission.ts",
+    "./imageUpload": "./src/imageUpload.ts",
     "./service": "./src/service.ts",
+    "./task": "./src/task.ts",
+    "./taskTodo": "./src/taskTodo.ts",
     "./testimonial": "./src/testimonial.ts",
     "./actionResult": "./src/actionResult.ts",
-    "./revalidation": "./src/revalidation.ts"
+    "./revalidation": "./src/revalidation.ts",
+    "./env": "./src/env.ts"
   },
   "scripts": {
     "build": "tsc",
-    "check-types": "tsc --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "zod": "catalog:"
   },
   "devDependencies": {
     "@bilacert/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
     "typescript": "catalog:"
   }
 }

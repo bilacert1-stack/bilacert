@@ -1,11 +1,11 @@
-import type { BlogPost } from "@bilacert/shared/types";
+import type { BlogRowType as BlogType } from "@bilacert/contracts/blog";
 import { ArrowRight, Calendar } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 
 interface BlogCardProps {
-  post: BlogPost;
+  post: BlogType;
 }
 
 export default function BlogCard({ post }: BlogCardProps) {
@@ -22,7 +22,8 @@ export default function BlogCard({ post }: BlogCardProps) {
       <div className="relative h-48 w-full overflow-hidden">
         <Image
           src={
-            post.featuredImage || `https://picsum.photos/seed/${post.id}/600/400`
+            post.featuredImage ||
+            `https://picsum.photos/seed/${post.id}/600/400`
           }
           alt={post.title}
           fill

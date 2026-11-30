@@ -10,7 +10,7 @@ function isEmailList(value: string) {
 
   return (
     addresses.length > 0 &&
-    addresses.every((address) => z.string().email().safeParse(address).success)
+    addresses.every((address) => z.email().safeParse(address).success)
   );
 }
 
@@ -53,12 +53,8 @@ export const emailMessageReadStateSchema = z.object({
   readState: z.enum(["read", "unread"]),
 });
 
-export type EmailComposeInput = z.infer<typeof emailComposeSchema>;
-export type EmailMessageReadStateInput = z.infer<
-  typeof emailMessageReadStateSchema
->;
-
 export type EmailComposeActionState = {
+  ok?: boolean;
   error?: string;
   fieldErrors?: Record<string, string[]>;
 };

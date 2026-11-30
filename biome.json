@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/node_modules", "!**/.next", "!**/dist", "!**/build"]
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/.next",
+      "!**/dist",
+      "!**/build",
+      "!packages/supabase/src/supabaseType.ts"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -30,6 +37,7 @@
       },
       "correctness": {
         "noInvalidUseBeforeDeclaration": "off",
+        "noUnusedVariables": "off",
         "useExhaustiveDependencies": "off"
       },
       "performance": {

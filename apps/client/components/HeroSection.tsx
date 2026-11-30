@@ -67,7 +67,7 @@ function PlainHeroSection({
             {eyebrow}
           </p>
         )}
-        <h1 className="mb-6 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-primary md:text-5xl">
+        <h1 className="mb-6 max-w-4xl text-3xl font-bold leading-tight tracking-tight text-primary md:text-5xl">
           {title}
         </h1>
         {description && (
@@ -115,7 +115,9 @@ export default function HeroSection({
   }
 
   if (!imageSrc || !imageAlt) {
-    throw new Error("HeroSection image variant requires imageSrc and imageAlt.");
+    throw new Error(
+      "HeroSection image variant requires imageSrc and imageAlt.",
+    );
   }
 
   return (
@@ -162,7 +164,10 @@ export default function HeroSection({
                 }
               >
                 {actions.map((action) => (
-                  <HeroLink key={`${action.label}-${action.href}`} action={action} />
+                  <HeroLink
+                    key={`${action.label}-${action.href}`}
+                    action={action}
+                  />
                 ))}
               </div>
             )}

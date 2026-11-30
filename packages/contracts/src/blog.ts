@@ -27,5 +27,28 @@ export const blogSchema = z.object({
   seoKeywords: z.string().optional(),
 });
 
-export type BlogFormValues = z.infer<typeof blogSchema>;
-export type BlogContract = BlogFormValues;
+export type BlogType = z.infer<typeof blogSchema>;
+
+export interface BlogRowType {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt?: string;
+  content?: string;
+  category?: string;
+  tags?: string;
+  readTime?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string;
+  featuredImage?: string;
+  thumbnail?: string;
+  published: boolean;
+  publishedAt?: string;
+  featured: boolean;
+  authorId?: string;
+  authorName?: string;
+  viewsCount?: number;
+  createdAt: string;
+  updatedAt?: string;
+}
