@@ -35,7 +35,7 @@ if (serviceSelect && query.has("service")) {
 
 const quoteForm = document.querySelector("#quote-form");
 const feedback = document.querySelector("#form-feedback");
-if (quoteForm && feedback) {
+if (quoteForm?.hasAttribute("data-static-quote-form") && feedback) {
   quoteForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!quoteForm.reportValidity()) return;

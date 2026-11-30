@@ -12,6 +12,8 @@ pnpm --filter @bilacert/ads dev
 
 Open [http://localhost:3002/](http://localhost:3002/). Node.js 20.9 or newer is required.
 
+The ads form and admin submissions page use the `bilacert_vision2` Supabase project. Both apps need `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` set for that project; local `.env.local` files are ignored by Git. The production environment values must also point the ads and admin deployments at the same project.
+
 ## Build and start
 
 ```sh
@@ -30,7 +32,7 @@ pnpm --filter @bilacert/ads preview:static
 
 ## Enquiries
 
-The quotation form validates required fields and opens a pre-filled email draft for the visitor to review and send. The form does not transmit data itself. WhatsApp links open a conversation with BILACERT.
+The Next.js quotation form validates the enquiry, records consent, and sends it to the RLS-protected `ads_submissions` table in Supabase. The admin app reads those submissions through the shared database package. The static preview keeps its email-draft fallback. WhatsApp links open a conversation with BILACERT.
 
 ## Case snapshots
 

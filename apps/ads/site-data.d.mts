@@ -1,4 +1,7 @@
 export const siteUrl: string;
+export const adsSubmissionFormPlaceholder: string;
+export const adsSubmissionLayoutPlaceholder: string;
+export const quoteServiceOptions: ReadonlyArray<readonly [string, string]>;
 export function getPage(pathname: string): unknown;
 export function getPageMetadata(pathname: string): {
   title: string;

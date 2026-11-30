@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   type LucideIcon,
   Mail,
+  Megaphone,
   MessageSquare,
   Users,
 } from "lucide-react";
@@ -38,6 +39,11 @@ export const adminNavItems: AdminNavItem[] = [
     href: "/formSubmissions",
     icon: FileSpreadsheet,
     label: "Submissions",
+  },
+  {
+    href: "/adsSubmissions",
+    icon: Megaphone,
+    label: "Ads submissions",
   },
 ];
 

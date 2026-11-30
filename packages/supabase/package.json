@@ -13,11 +13,13 @@
     "./Mutations/blogs": "./src/Mutations/blogs.ts",
     "./Mutations/contacts": "./src/Mutations/contacts.ts",
     "./Mutations/formSubmissions": "./src/Mutations/formSubmissions.ts",
+    "./Mutations/adsSubmissions": "./src/Mutations/adsSubmissions.ts",
     "./Mutations/services": "./src/Mutations/services.ts",
     "./Mutations/tasks": "./src/Mutations/tasks.ts",
     "./Mutations/testimonials": "./src/Mutations/testimonials.ts",
     "./Queries/blogs": "./src/Queries/blogs.ts",
     "./Queries/services": "./src/Queries/services.ts",
+    "./Queries/adsSubmissions": "./src/Queries/adsSubmissions.ts",
     "./Queries/tasks": "./src/Queries/tasks.ts",
     "./Queries/testimonials": "./src/Queries/testimonials.ts"
   },

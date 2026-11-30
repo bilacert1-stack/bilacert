@@ -179,6 +179,13 @@ p { margin: 0 0 15px; }
 .quote-form > .button { width: 100%; margin-top: 20px; }
 .form-footnote, .form-feedback { margin: 13px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .form-feedback { color: var(--navy); font-weight: 700; }
+.form-feedback--error, .field-error { color: #9a3412; }
+.field-error { font-size: 11px; font-weight: 600; line-height: 1.4; }
+.form-grid [aria-invalid="true"] { border-color: #9a3412; }
+.form-submit-spinner { width: 15px; height: 15px; margin-right: 8px; border: 2px solid rgba(255,255,255,.55); border-top-color: #fff; border-radius: 50%; animation: form-spin .7s linear infinite; }
+.button:disabled { cursor: wait; opacity: .72; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+@keyframes form-spin { to { transform: rotate(360deg); } }
 
 .site-footer { padding: 54px 0 0; color: #d7e0ea; background: #081d34; }
 .footer-main { display: grid; grid-template-columns: 1.1fr 1fr 1fr .9fr; gap: 35px; padding-bottom: 43px; }

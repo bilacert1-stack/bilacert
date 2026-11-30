@@ -309,8 +309,7 @@ function aboutContent() {
   return `<section class="hero hero--inner"><div class="container"><p class="eyebrow eyebrow--light">About BILACERT</p><h1>Compliance support built around clarity.</h1><p class="hero-lede hero-lede--wide">BILACERT is a South African licensing and product compliance consultancy helping businesses navigate NRCS and ICASA requirements.</p><a class="button button--copper" href="${quoteHref()}">Talk to our team</a></div></section><section class="section"><div class="container split-layout"><div><p class="eyebrow">Our approach</p><h2>Make the regulatory steps easier to understand.</h2><p>We work with importers, distributors, local businesses, international manufacturers and testing laboratories. Our role is to assess the pathway, help prepare the information and coordinate the application process with the relevant authority.</p><p>The regulator remains responsible for its requirements and decisions. We set expectations plainly, identify missing evidence early and keep commercial scope clear.</p></div><div class="partner-note"><p class="eyebrow">What clients can expect</p><ul class="plain-list"><li>A product and activity review before a quote</li><li>A defined scope and clear responsibilities</li><li>Practical guidance on documentation gaps</li><li>Updates on application actions and responses</li><li>Honest communication about timing and outcomes</li></ul></div></div></section>${ctaBand()}`;
 }
 
-function quoteContent() {
-  const serviceOptions = [
+export const quoteServiceOptions = [
     ["nrcs-loa", "NRCS Letter of Authority"],
     ["icasa-type-approval", "ICASA Type Approval"],
     ["local-representation", "Local representation for a manufacturer"],
@@ -321,7 +320,19 @@ function quoteContent() {
     ["vhf-licensing", "Marine VHF licensing"],
     ["other", "Other compliance enquiry"],
   ];
-  return `<section class="hero hero--inner hero--compact"><div class="container"><p class="eyebrow eyebrow--light">Request a quotation</p><h1>Tell us what you need to bring to market.</h1><p class="hero-lede hero-lede--wide">A few details will help us understand the product, regulatory route and information you already have.</p></div></section><section class="section"><div class="container quote-layout"><div><p class="eyebrow">Your enquiry</p><h2>Start with the essentials.</h2><p>We will review your request and respond with any questions needed to define the work. Please do not include confidential product files in this form; we can arrange a secure document exchange after agreeing scope.</p><div class="quote-contact"><p><strong>Prefer WhatsApp?</strong><br><a href="https://wa.me/27754304433?text=${encodeURIComponent("Hi BILACERT, I would like to discuss a South African compliance enquiry.")}" target="_blank" rel="noopener">Message BILACERT on WhatsApp</a></p><p><strong>Call</strong><br><a href="tel:+27754304433">075 430 4433</a></p><p><strong>Email</strong><br><a href="mailto:info@bilacert.co.za">info@bilacert.co.za</a></p></div></div><form class="quote-form" id="quote-form"><div class="form-heading"><p class="eyebrow">No obligation to proceed</p><h2>Request a tailored quotation</h2><p>Required fields are marked with an asterisk.</p></div><div class="form-grid"><label>Full name *<input name="name" autocomplete="name" required></label><label>Company *<input name="company" autocomplete="organization" required></label><label>Work email *<input name="email" type="email" autocomplete="email" required></label><label>Phone number<input name="phone" type="tel" autocomplete="tel"></label><label>Country<input name="country" autocomplete="country-name" value="South Africa"></label><label>Service needed *<select name="service" required><option value="">Select a service</option>${serviceOptions.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}</select></label><label class="form-wide">Product, equipment or activity<input name="product" placeholder="e.g. wireless router, appliance, communications service"></label><label>Do you have test reports?<select name="reports"><option value="Not sure">Not sure</option><option>Yes</option><option>No</option></select></label><label>Target launch date<input name="launch" type="date"></label><label class="form-wide">What would you like help with? *<textarea name="message" rows="4" required placeholder="Tell us about the product, model or service, the South African business involved, and any questions you already have."></textarea></label><label class="consent form-wide"><input type="checkbox" required><span>I agree that BILACERT may use these details to respond to my enquiry. *</span></label></div><button class="button button--copper" type="submit">Prepare my enquiry email</button><p class="form-footnote">Submitting opens a pre-filled email in your mail app. You can review it before sending. No details are transmitted by this website.</p><p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p></form></div></section>`;
+export const adsSubmissionFormPlaceholder = "<div id=\"ads-quote-form-slot\"></div>";
+export const adsSubmissionLayoutPlaceholder =
+  '<section class="section"><div class="container quote-layout">';
+
+
+function renderStaticQuoteForm() {
+  const serviceOptions = quoteServiceOptions;
+  return `<form class="quote-form" id="quote-form" data-static-quote-form><div class="form-heading"><p class="eyebrow">No obligation to proceed</p><h2>Request a tailored quotation</h2><p>Required fields are marked with an asterisk.</p></div><div class="form-grid"><label>Full name *<input name="name" autocomplete="name" required></label><label>Company *<input name="company" autocomplete="organization" required></label><label>Work email *<input name="email" type="email" autocomplete="email" required></label><label>Phone number<input name="phone" type="tel" autocomplete="tel"></label><label>Country<input name="country" autocomplete="country-name" value="South Africa"></label><label>Service needed *<select name="service" required><option value="">Select a service</option>${serviceOptions.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}</select></label><label class="form-wide">Product, equipment or activity<input name="product" placeholder="e.g. wireless router, appliance, communications service"></label><label>Do you have test reports?<select name="reports"><option value="Not sure">Not sure</option><option>Yes</option><option>No</option></select></label><label>Target launch date<input name="launch" type="date"></label><label class="form-wide">What would you like help with? *<textarea name="message" rows="4" required placeholder="Tell us about the product, model or service, the South African business involved, and any questions you already have."></textarea></label><label class="consent form-wide"><input type="checkbox" required><span>I agree that BILACERT may use these details to respond to my enquiry. *</span></label></div><button class="button button--copper" type="submit">Prepare my enquiry email</button><p class="form-footnote">Submitting opens a pre-filled email in your mail app. You can review it before sending. No details are transmitted by this website.</p><p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p></form>`;
+}
+
+function quoteContent() {
+
+  return `<section class="hero hero--inner hero--compact"><div class="container"><p class="eyebrow eyebrow--light">Request a quotation</p><h1>Tell us what you need to bring to market.</h1><p class="hero-lede hero-lede--wide">A few details will help us understand the product, regulatory route and information you already have.</p></div></section><section class="section"><div class="container quote-layout"><div><p class="eyebrow">Your enquiry</p><h2>Start with the essentials.</h2><p>We will review your request and respond with any questions needed to define the work. Please do not include confidential product files in this form; we can arrange a secure document exchange after agreeing scope.</p><div class="quote-contact"><p><strong>Prefer WhatsApp?</strong><br><a href="https://wa.me/27754304433?text=${encodeURIComponent("Hi BILACERT, I would like to discuss a South African compliance enquiry.")}" target="_blank" rel="noopener">Message BILACERT on WhatsApp</a></p><p><strong>Call</strong><br><a href="tel:+27754304433">075 430 4433</a></p><p><strong>Email</strong><br><a href="mailto:info@bilacert.co.za">info@bilacert.co.za</a></p></div></div>${adsSubmissionFormPlaceholder}</div></section>`;
 }
 
 const routeData = {
@@ -423,9 +434,15 @@ export function getPageMetadata(pathname) {
   };
 }
 
+function routeContent(pathname) {
+  const path = normalizePath(pathname);
+  const page = routeData[path] || routeData['/'];
+  return typeof page.content === 'function' ? page.content() : page.content;
+}
+
 export function renderPageBody(pathname) {
-  const html = renderHtml(pathname);
-  return html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] || "";
+  const path = normalizePath(pathname);
+  return `${header(path)}<main id='main'>${routeContent(path)}</main>${footer()}`;
 }
 
 export function getStructuredData() {
@@ -435,7 +452,7 @@ export function getStructuredData() {
 export function renderHtml(pathname) {
   const path = normalizePath(pathname);
   const page = routeData[path] || routeData["/"];
-  const htmlContent = typeof page.content === "function" ? page.content() : page.content;
+  const htmlContent = routeContent(path).replace(adsSubmissionFormPlaceholder, renderStaticQuoteForm());
   const canonical = `${siteUrl}${path}`;
   return `<!doctype html>
 <html lang="en-ZA">
