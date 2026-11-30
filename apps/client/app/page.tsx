@@ -26,6 +26,8 @@ export const metadata: Metadata = {
     "compliance consultant South Africa",
     "regulatory approval services",
     "telecommunications compliance",
+	  "nrcs south africa", "nrcs loa application", "loa application form", "nrcs certificate requirements", "compliance consultant south africa", "icasa type approval", "regulatory approval services", "telecommunications compliance"
+
   ],
   openGraph: {
     title: "Bilacert - Your Compliance Partner | ICASA & NRCS Approvals",
